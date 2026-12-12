@@ -1,0 +1,27 @@
+@model Category
+
+@{
+    ViewData["Title"] = "Supprimer une catégorie";
+}
+
+<h1>Supprimer une catégorie</h1>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<h3>Confirmer la suppression de cette catégorie ?</h3>
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CategoryName)</dt>
+    <dd class="col-sm-9">@Model.CategoryName</dd>
+    <dt class="col-sm-3">Produits associés</dt>
+    <dd class="col-sm-9">@Model.Products.Count</dd>
+</dl>
+@if (Model.Products.Count == 0)
+{
+    <form asp-action="Delete" asp-route-id="@Model.CategoryId" method="post">
+        <button type="submit" class="btn btn-danger">Supprimer</button>
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </form>
+}
+else
+{
+    <p class="text-danger">Supprimez ou réaffectez les produits avant de supprimer cette catégorie.</p>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+}

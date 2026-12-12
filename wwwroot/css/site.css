@@ -1,0 +1,276 @@
+/* ===== Patoune : charte graphique ===== */
+:root {
+    --patoune-ink: #12344D; /* bleu nuit : barre de navigation, titres */
+    --patoune-lagoon: #0F7C8C; /* bleu lagon : couleur principale */
+    --patoune-lagoon-dark: #0B6572;
+    --patoune-sun: #FFB703; /* jaune soleil : boutons d'action */
+    --patoune-coral: #F2542D; /* corail : prix, alertes de stock */
+    --patoune-mist: #F3F8F8; /* fond des pages */
+
+    --bs-primary: #0F7C8C;
+    --bs-primary-rgb: 15, 124, 140;
+    --bs-link-color: #0B6572;
+    --bs-link-color-rgb: 11, 101, 114;
+    --bs-link-hover-color: #12344D;
+    --bs-link-hover-color-rgb: 18, 52, 77;
+    --bs-body-bg: #F3F8F8;
+    --bs-body-color: #12344D;
+    --bs-body-color-rgb: 18, 52, 77;
+    --bs-body-font-family: "Nunito", "Trebuchet MS", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bs-border-radius: .6rem;
+}
+
+html {
+    font-size: 15px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin-bottom: 0;
+}
+
+.page-wrap {
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: "Baloo 2", "Nunito", "Trebuchet MS", sans-serif;
+    font-weight: 700;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 .1rem #fff, 0 0 0 .25rem rgba(15, 124, 140, .55);
+}
+
+/* ===== Boutons ===== */
+.btn-primary {
+    --bs-btn-bg: #0F7C8C;
+    --bs-btn-border-color: #0F7C8C;
+    --bs-btn-hover-bg: #0B6572;
+    --bs-btn-hover-border-color: #0B6572;
+    --bs-btn-active-bg: #0A5A66;
+    --bs-btn-active-border-color: #0A5A66;
+    --bs-btn-disabled-bg: #0F7C8C;
+    --bs-btn-disabled-border-color: #0F7C8C;
+    --bs-btn-focus-shadow-rgb: 15, 124, 140;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #0B6572;
+    --bs-btn-border-color: #0F7C8C;
+    --bs-btn-hover-bg: #0F7C8C;
+    --bs-btn-hover-border-color: #0F7C8C;
+    --bs-btn-active-bg: #0B6572;
+    --bs-btn-active-border-color: #0B6572;
+}
+
+.btn-sun {
+    --bs-btn-color: #12344D;
+    --bs-btn-bg: #FFB703;
+    --bs-btn-border-color: #FFB703;
+    --bs-btn-hover-color: #12344D;
+    --bs-btn-hover-bg: #FFC933;
+    --bs-btn-hover-border-color: #FFC933;
+    --bs-btn-active-color: #12344D;
+    --bs-btn-active-bg: #E9A600;
+    --bs-btn-active-border-color: #E9A600;
+    --bs-btn-focus-shadow-rgb: 255, 183, 3;
+    font-weight: 700;
+}
+
+/* ===== Barre de navigation ===== */
+.patoune-nav {
+    background: var(--patoune-ink);
+}
+
+    .patoune-nav .brand-word {
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.6rem;
+        color: #fff;
+        line-height: 1;
+    }
+
+    .patoune-nav .nav-link {
+        color: rgba(255, 255, 255, .86);
+        font-weight: 600;
+    }
+
+        .patoune-nav .nav-link:hover,
+        .patoune-nav .nav-link:focus {
+            color: var(--patoune-sun);
+        }
+
+    .patoune-nav .navbar-toggler {
+        border-color: rgba(255, 255, 255, .4);
+    }
+
+    .patoune-nav .badge-cart {
+        background: var(--patoune-sun);
+        color: var(--patoune-ink);
+    }
+
+    .patoune-nav .dropdown-item:active {
+        background: var(--patoune-lagoon);
+    }
+
+/* ===== Bannière (carrousel) ===== */
+.hero-carousel .carousel-item img {
+    height: clamp(220px, 32vw, 420px);
+    object-fit: cover;
+    object-position: right center;
+}
+
+.hero-carousel .carousel-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(18, 52, 77, .5), rgba(18, 52, 77, 0) 62%);
+}
+
+.hero-caption {
+    left: 6%;
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: left;
+    max-width: min(520px, 52%);
+    color: #fff;
+}
+
+    .hero-caption h2 {
+        font-size: clamp(1.4rem, 3.2vw, 2.7rem);
+        line-height: 1.1;
+        font-weight: 800;
+    }
+
+    .hero-caption p {
+        font-size: clamp(.95rem, 1.4vw, 1.15rem);
+    }
+
+.hero-carousel .carousel-indicators [data-bs-target] {
+    width: 10px;
+    height: 10px;
+    border: 0;
+    border-radius: 50%;
+    background-color: #fff;
+    opacity: .5;
+}
+
+.hero-carousel .carousel-indicators .active {
+    opacity: 1;
+    background-color: var(--patoune-sun);
+}
+
+@media (max-width: 767px) {
+    .hero-caption {
+        max-width: 100%;
+        top: auto;
+        bottom: 2.4rem;
+        transform: none;
+        left: 8%;
+        right: 8%;
+    }
+
+        .hero-caption p {
+            display: none;
+        }
+}
+
+/* ===== Fiches produit ===== */
+.product-card {
+    border: 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 0 rgba(18, 52, 77, .08), 0 10px 24px -14px rgba(18, 52, 77, .35);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    background: #fff;
+    padding: .5rem;
+}
+
+.chip {
+    display: inline-block;
+    padding: .15rem .65rem;
+    border-radius: 999px;
+    background: #E3F1F2;
+    color: var(--patoune-lagoon-dark);
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.price {
+    font-family: "Baloo 2", "Nunito", sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--patoune-coral);
+}
+
+.stock-low {
+    color: var(--patoune-coral);
+    font-weight: 700;
+}
+
+/* ===== Pagination ===== */
+.pagination {
+    --bs-pagination-color: #0B6572;
+    --bs-pagination-hover-color: #12344D;
+    --bs-pagination-active-bg: #0F7C8C;
+    --bs-pagination-active-border-color: #0F7C8C;
+    --bs-pagination-focus-color: #12344D;
+}
+
+/* ===== Accueil : univers ===== */
+.univers-card {
+    border: 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 0 rgba(18, 52, 77, .08), 0 10px 24px -14px rgba(18, 52, 77, .35);
+}
+
+    .univers-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .univers-card .stretched-link {
+        color: var(--patoune-ink);
+        text-decoration: none;
+    }
+
+.cta-strip {
+    background: var(--patoune-ink);
+    color: #fff;
+    border-radius: 1rem;
+}
+
+/* ===== Pied de page ===== */
+.patoune-footer {
+    background: var(--patoune-ink);
+    color: rgba(255, 255, 255, .78);
+    margin-top: 3rem;
+    padding: 1.5rem 0;
+}
+
+    .patoune-footer a {
+        color: var(--patoune-sun);
+    }

@@ -1,0 +1,81 @@
+@model IEnumerable<WebApplication2.Models.Product>
+@{
+    ViewData["Title"] = "Nos produits";
+    ViewData["ShowBanner"] = true;
+    bool estGestionnaire = User.IsInRole("Admin") || User.IsInRole("Manager");
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<h1 class="h2 mb-3">Nos produits</h1>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4 g-4">
+    @foreach (var product in Model)
+    {
+        var photoPath = Url.Content("~/images/" + (product.Image ?? "noimage.jpg"));
+        <div class="col">
+            <article class="card product-card h-100">
+                <img class="card-img-top" src="@photoPath" alt="@product.Name" asp-append-version="true" />
+
+                <div class="card-body">
+                    <span class="chip">@(product.Category?.CategoryName)</span>
+                    <h2 class="h5 card-title mt-2">@product.Name</h2>
+                    <p class="price mb-1">@product.Price.ToString("0.00") DT</p>
+
+                    @if (estGestionnaire)
+                    {
+                        <small class="text-secondary">Stock : @product.QteStock</small>
+                    }
+                    else if (product.QteStock <= 0)
+                    {
+                        <small class="stock-low">Rupture de stock</small>
+                    }
+                    else if (product.QteStock <= 3)
+                    {
+                        <small class="stock-low">Plus que @product.QteStock en stock</small>
+                    }
+                    else
+                    {
+                        <small class="text-secondary">En stock</small>
+                    }
+                </div>
+
+                <div class="card-footer bg-transparent border-0 pt-0 pb-3 d-flex flex-wrap gap-2">
+                    <a asp-controller="Product" asp-action="Details" asp-route-id="@product.ProductId"
+                       class="btn btn-outline-primary btn-sm">Voir</a>
+
+                    @if (estGestionnaire)
+                    {
+                        <a asp-action="Edit" asp-controller="Product" asp-route-id="@product.ProductId"
+                           class="btn btn-primary btn-sm">Modifier</a>
+                        <a asp-action="Delete" asp-controller="Product" asp-route-id="@product.ProductId"
+                           class="btn btn-danger btn-sm">Supprimer</a>
+                    }
+                    else if (product.QteStock > 0)
+                    {
+                        <a asp-controller="Panier" asp-action="AddProduct" asp-route-id="@product.ProductId"
+                           class="btn btn-sun btn-sm">🛒 Ajouter au panier</a>
+                    }
+                </div>
+            </article>
+        </div>
+    }
+</div>
+
+@if ((int)ViewBag.TotalPages > 1)
+{
+    <nav class="mt-4" aria-label="Pagination des produits">
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= (int)ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(i == (int)ViewBag.CurrentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-categoryId="@ViewBag.CategoryId"
+                       asp-route-page="@i">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

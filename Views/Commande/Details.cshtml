@@ -1,0 +1,32 @@
+﻿@model WebApplication2.Models.Order
+@{
+    ViewData["Title"] = "Commande n°" + Model.Id;
+}
+
+<h2>Commande n°@Model.Id</h2>
+
+<ul class="list-group mb-3" style="max-width:600px">
+    <li class="list-group-item"><strong>Client :</strong> @Model.Email</li>
+    <li class="list-group-item"><strong>Date :</strong> @Model.OrderDate.ToString("dd/MM/yyyy à HH:mm")</li>
+    <li class="list-group-item"><strong>Adresse :</strong> @Model.Address</li>
+    <li class="list-group-item"><strong>Total :</strong> @Model.TotalAmount</li>
+</ul>
+
+<table class="table" style="max-width:600px">
+    <thead>
+        <tr><th>Produit</th><th>Quantité</th><th>Prix</th><th>Total ligne</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.ProductName</td>
+                <td>@item.Quantity</td>
+                <td>@item.Price</td>
+                <td>@(item.Price * item.Quantity)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

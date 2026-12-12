@@ -1,0 +1,36 @@
+﻿@model WebApplication2.Models.Order
+@{
+    ViewData["Title"] = "Confirmation";
+}
+
+<h1>Votre commande a été validée avec succès !</h1>
+<p>Merci pour votre achat, @Model.CustomerName ! Votre commande a bien été enregistrée.</p>
+
+<div class="card mt-3" style="max-width:600px">
+    <div class="card-header"><h2 class="h5 mb-0">Récapitulatif de votre commande</h2></div>
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item"><strong>Numéro de commande :</strong> @Model.Id</li>
+        <li class="list-group-item"><strong>Date :</strong> @Model.OrderDate.ToString("dd/MM/yyyy à HH:mm")</li>
+        <li class="list-group-item"><strong>Montant total :</strong> @Model.TotalAmount</li>
+        <li class="list-group-item"><strong>Adresse de livraison :</strong> @Model.Address</li>
+    </ul>
+</div>
+
+<h3 class="mt-4">Articles commandés</h3>
+<table class="table" style="max-width:600px">
+    <thead>
+        <tr><th>Produit</th><th>Quantité</th><th>Prix</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.ProductName</td>
+                <td>@item.Quantity</td>
+                <td>@item.Price</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Product" asp-action="Index" class="btn btn-primary">Continuer mes achats</a>

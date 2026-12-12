@@ -1,0 +1,48 @@
+﻿@model IEnumerable<WebApplication2.Models.Order>
+@{
+    ViewData["Title"] = ViewData["Titre"];
+    bool toutes = (bool)(ViewData["ToutesLesCommandes"] ?? false);
+}
+
+<h2>@ViewData["Titre"]</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Aucune commande pour le moment.</div>
+}
+else
+{
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Date</th>
+                @if (toutes)
+                {
+                    <th>Client</th>
+                }
+                <th>Articles</th>
+                <th>Montant</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    @if (toutes)
+                    {
+                        <td>@order.Email</td>
+                    }
+                    <td>@order.Items.Sum(i => i.Quantity)</td>
+                    <td>@order.TotalAmount</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@order.Id" class="btn btn-primary btn-sm">Détails</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

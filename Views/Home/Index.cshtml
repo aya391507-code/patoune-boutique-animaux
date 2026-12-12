@@ -1,0 +1,49 @@
+@using WebApplication2.Models.Repositories
+@inject ICategoryRepository CategoryRepository
+@{
+    ViewData["Title"] = "Accueil";
+    ViewData["ShowBanner"] = true;
+
+    var categories = CategoryRepository.GetAll();
+    ViewData["Categories"] = categories;   // alimente le menu latéral
+
+    // Illustration affichée pour chaque catégorie (selon son nom)
+    var illustrations = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Alimentation"] = "cat-alimentation.svg",
+        ["Jouets"] = "cat-jouets.svg",
+        ["Paniers & couchages"] = "cat-paniers.svg",
+        ["Accessoires"] = "cat-accessoires.svg"
+    };
+}
+
+<section class="pt-4">
+    <h1 class="h2 mb-1">Tout pour vos chiens, vos chats et leurs compagnons</h1>
+    <p class="text-secondary mb-4">Choisissez un rayon pour trouver ce qu'il leur faut.</p>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        @foreach (var categorie in categories)
+        {
+            var image = Url.Content("~/images/" + (illustrations.TryGetValue(categorie.CategoryName, out var fichier) ? fichier : "logo-icon.svg"));
+            <div class="col">
+                <div class="card univers-card h-100 position-relative">
+                    <img src="@image" alt="" />
+                    <div class="card-body">
+                        <h2 class="h5 mb-0">
+                            <a class="stretched-link" asp-controller="Product" asp-action="Index"
+                               asp-route-categoryId="@categorie.CategoryId">@categorie.CategoryName</a>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="cta-strip p-4 mt-5 d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div>
+        <h2 class="h4 mb-1">Envie de tout voir ?</h2>
+        <p class="mb-0 text-white-50">Parcourez le catalogue complet, rayon par rayon.</p>
+    </div>
+    <a class="btn btn-sun" asp-controller="Product" asp-action="Index">Voir tous les produits</a>
+</section>

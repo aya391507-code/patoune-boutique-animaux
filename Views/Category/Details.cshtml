@@ -1,0 +1,28 @@
+@model Category
+
+@{
+    ViewData["Title"] = "Détails de la catégorie";
+}
+
+<h1>Détails de la catégorie</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CategoryName)</dt>
+    <dd class="col-sm-9">@Model.CategoryName</dd>
+    <dt class="col-sm-3">Nombre de produits</dt>
+    <dd class="col-sm-9">@Model.Products.Count</dd>
+</dl>
+@if (Model.Products.Count > 0)
+{
+    <h2>Produits de cette catégorie</h2>
+    <ul>
+        @foreach (var product in Model.Products)
+        {
+            <li><a asp-controller="Product" asp-action="Details" asp-route-id="@product.ProductId">@product.Name</a></li>
+        }
+    </ul>
+}
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.CategoryId" class="btn btn-primary">Modifier</a>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</p>

@@ -1,0 +1,72 @@
+﻿@using WebApplication2.Models.Help
+@{
+    ViewData["Title"] = "Mon panier";
+    var items = (List<Item>)ViewBag.Liste;
+    var total = (float)ViewBag.total;
+}
+
+<h2>Mon panier</h2>
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (items.Count > 0)
+{
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Produit</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in items)
+            {
+                var photoPath = "~/images/" + (item.Prod.Image ?? "noimage.jpg");
+                <tr id="row-@item.Prod.ProductId">
+                    <td>
+                        <img src="@photoPath" alt="@item.Prod.Name" style="width:150px;height:150px;object-fit:contain" />
+                    </td>
+                    <td>
+                        <h5>Nom : @item.Prod.Name</h5><hr />
+                        <h5>Catégorie : @(item.Prod.Category?.CategoryName)</h5><hr />
+                        <h5>Quantité : <span id="quantite_@item.Prod.ProductId">@item.quantite</span></h5>
+
+                        <div class="my-2">
+                            <a href="#" class="btn btn-success btn-sm PlusProducts" data-id="@item.Prod.ProductId">+</a>
+                            <a href="#" class="btn btn-warning btn-sm MinProducts" data-id="@item.Prod.ProductId">−</a>
+                            <a href="#" class="btn btn-danger btn-sm RemoveLink" data-id="@item.Prod.ProductId">Supprimer</a>
+                        </div>
+
+                        <hr />
+                        <h5>
+                            Prix de <span id="rquantite_@item.Prod.ProductId">@item.quantite</span> article(s) :
+                            <span id="total_@item.Prod.ProductId">@item.TotalPrice</span>
+                        </h5>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h5><strong>Prix total à payer : <span id="totalapayer">@total</span></strong></h5>
+
+    <div class="mt-3">
+        <a asp-controller="Product" asp-action="Index" class="btn btn-secondary">Home</a>
+        <a asp-controller="Panier" asp-action="Checkout" class="btn btn-success">Commander »</a>
+    </div>
+}
+else
+{
+    <div class="text-center mt-5">
+        <div style="font-size:4rem">🛒</div>
+        <h3 class="mt-3 text-muted">Votre panier est vide !</h3>
+        <p class="text-muted">Partez à la découverte de nos produits et faites-vous plaisir.</p>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-primary mt-3">Voir les produits</a>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/Monscript.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,47 @@
+@{
+    // Pour utiliser vos propres photos : copiez-les dans wwwroot/images
+    // et remplacez les noms de fichiers ci-dessous (banner1.jpg -> ma-photo.jpg).
+    var slides = new[]
+    {
+        new { Image = "banner1.jpg", Title = "Une gamelle pleine, un compagnon heureux",
+              Text = "Croquettes, pâtées et friandises pour chiens et chats." },
+        new { Image = "banner2.jpg", Title = "Du jeu pour toute la journée",
+              Text = "Balles, peluches et cordes à mâcher pour dépenser toute cette énergie." },
+        new { Image = "banner3.jpg", Title = "Un coin douillet pour chaque pelage",
+              Text = "Paniers, coussins et accessoires pour leur confort au quotidien." }
+    };
+}
+<section id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" aria-label="Sélection du moment">
+    <div class="carousel-indicators">
+        @for (int i = 0; i < slides.Length; i++)
+        {
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="@i"
+                    class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : null)"
+                    aria-label="Diapositive @(i + 1)"></button>
+        }
+    </div>
+
+    <div class="carousel-inner">
+        @for (int i = 0; i < slides.Length; i++)
+        {
+            var path = Url.Content("~/images/" + slides[i].Image);
+            <div class="carousel-item @(i == 0 ? "active" : "")" data-bs-interval="5000">
+                <img src="@path" class="d-block w-100" alt="" />
+                <div class="carousel-caption hero-caption">
+                    <h2>@slides[i].Title</h2>
+                    <p>@slides[i].Text</p>
+                    <a class="btn btn-sun" asp-controller="Product" asp-action="Index">Voir les produits</a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Précédent</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Suivant</span>
+    </button>
+</section>

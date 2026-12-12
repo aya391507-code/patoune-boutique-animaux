@@ -1,0 +1,151 @@
+@using Microsoft.AspNetCore.Identity
+@using WebApplication2.Models.Help
+@inject SignInManager<IdentityUser> SignInManager
+@{
+    var cartCount = ListeCart.Instance.Items.Sum(i => i.quantite);
+    bool estGestionnaire = User.IsInRole("Admin") || User.IsInRole("Manager");
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Patoune</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/logo-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebApplication2.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark patoune-nav sticky-top">
+            <div class="container-fluid px-3 px-lg-4">
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo-icon.svg" width="40" height="40" alt="" />
+                    <span class="brand-word">Patoune</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Afficher le menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse align-items-lg-center">
+                    <button type="button" class="btn btn-sun btn-sm my-2 my-lg-0 me-lg-3" id="toggleMenu">☰ Catégories</button>
+
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Accueil</a>
+                        </li>
+
+                        @if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Administration</a>
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item" asp-controller="Admin" asp-action="CreateRole">Créer un rôle</a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item" asp-controller="Admin" asp-action="ListRoles">Liste des rôles</a>
+                                </div>
+                            </li>
+                        }
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Product" asp-action="Index">Produits</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Category" asp-action="Index">Catégories</a>
+                        </li>
+
+                        @if (!estGestionnaire)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Panier" asp-action="Index">
+                                    🛒 Mon panier
+                                    @if (cartCount > 0)
+                                    {
+                                        <span class="badge rounded-pill badge-cart">@cartCount</span>
+                                    }
+                                </a>
+                            </li>
+                        }
+
+                        @if (SignInManager.IsSignedIn(User) && !estGestionnaire)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Commande" asp-action="Index">Mes commandes</a>
+                            </li>
+                        }
+
+                        @if (estGestionnaire)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Commande" asp-action="Toutes">Toutes les commandes</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav ms-lg-auto">
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <li class="nav-item">
+                                <form method="post" asp-controller="Account" asp-action="Logout">
+                                    <button type="submit" class="nav-link btn btn-link py-2">
+                                        Se déconnecter (@User.Identity?.Name)
+                                    </button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Register">Créer un compte</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Login">Se connecter</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        @if (ViewData["ShowBanner"] as bool? == true)
+        {
+            <partial name="_Banner" />
+        }
+    </header>
+
+    <div class="container-fluid page-wrap px-3 px-lg-4 pt-3">
+        <div class="row">
+            <div class="col-md-2" id="sidebar" style="display: none;">
+                <div class="mt-2">
+                    @await Html.PartialAsync("_CategoriesMenu", ViewData["Categories"])
+                </div>
+            </div>
+
+            <div class="col-md-12" id="mainContent">
+                <main role="main" class="pb-3">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <footer class="patoune-footer">
+        <div class="container-fluid px-3 px-lg-4 d-flex flex-wrap justify-content-between gap-2">
+            <span>&copy; 2026 Patoune. Tout pour vos compagnons.</span>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">Confidentialité</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/CustomScript.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
